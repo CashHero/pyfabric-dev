@@ -1,3 +1,3 @@
 """pyfabric-dev: local development framework for Microsoft Fabric notebooks."""
 
-__version__ = "0.6.4"
+__version__ = "0.6.5"
