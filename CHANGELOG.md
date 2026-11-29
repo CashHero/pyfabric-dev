@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-11-29
+
+### Fixed
+- `cf_create_logger` explicitly enables INFO logging even when the notebook
+  runtime has already configured root handlers. Existing handlers and their
+  formatting are preserved.
+
 ## [0.6.4] - 2026-11-23
 
 ### Added

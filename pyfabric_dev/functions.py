@@ -53,6 +53,8 @@ def cf_create_logger(name: str) -> Logger:
     """
     FORMAT = "%(asctime)s - %(name)s - %(levelname)s - L%(lineno)d - %(message)s"
     logging.basicConfig(format=FORMAT, level=logging.INFO)
+    # Fabric may already have handlers, making basicConfig a no-op.
+    logging.getLogger().setLevel(logging.INFO)
     return logging.getLogger(name)
 
 
