@@ -6,6 +6,19 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    # The runtime-2-0 extra pins what Fabric Runtime 2.0 ships; those versions
+    # move only when Microsoft's inventory does (scripts/diff_runtime_inventory.py).
+    ignore:
+      - dependency-name: "pyspark"
+      - dependency-name: "delta-spark"
+      - dependency-name: "pandas"
+      - dependency-name: "numpy"
+      - dependency-name: "pyarrow"
+      - dependency-name: "requests"
+      - dependency-name: "openpyxl"
+      - dependency-name: "azure-core"
+      - dependency-name: "azure-identity"
+      - dependency-name: "azure-keyvault-secrets"
 
   - package-ecosystem: github-actions
     directory: /

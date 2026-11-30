@@ -33,12 +33,18 @@ Fabric notebooks have two pain points:
 Requires **Python 3.13 or 3.14** and a JDK 17+ on `$PATH` (for PySpark; JDK 21 matches Fabric Runtime 2.0).
 
 ```bash
-pip install pyfabric-dev
+pip install "pyfabric-dev[runtime-2-0]"
 ```
+
+The `runtime-2-0` extra pins Spark, Delta, pandas, numpy, pyarrow and the other
+packages Fabric Runtime 2.0 ships, at the versions it ships, so local tests run
+on what Fabric runs. Without it you get only floors on Spark and Delta.
+`pyfabric-check-runtime` fails when a venv has drifted from those versions; run
+it in CI.
 
 ## CLIs
 
-After installing, four console scripts are on your `PATH`:
+After installing, five console scripts are on your `PATH`:
 
 | Command | Purpose |
 |---|---|
@@ -46,8 +52,9 @@ After installing, four console scripts are on your `PATH`:
 | `pyfabric-run-notebook` | Execute one notebook locally (resolves `%run` deps) |
 | `pyfabric-run-pipeline` | Execute a `pipeline-content.json` DAG locally |
 | `pyfabric-test` | Parallel pytest runner with isolated per-worker metastores |
+| `pyfabric-check-runtime` | Check that Python and the installed packages match a Fabric runtime |
 
-All four accept `--project-root <dir>` (default: CWD).
+The first four accept `--project-root <dir>` (default: CWD).
 
 ## Five-minute walkthrough
 

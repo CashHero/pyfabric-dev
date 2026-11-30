@@ -19,7 +19,7 @@ pytest tests/test_smoke.py -v   # single test file
 pytest tests/test_functions_merge.py::test_name   # single test
 ```
 
-The four console scripts (defined in `[project.scripts]`) all take `--project-root <dir>` (default CWD) and operate on a *consumer* project, not this repo:
+The console scripts are defined in `[project.scripts]`. The first four take `--project-root <dir>` (default CWD) and operate on a *consumer* project, not this repo:
 
 | Command | Entry point | Purpose |
 |---|---|---|
@@ -27,6 +27,7 @@ The four console scripts (defined in `[project.scripts]`) all take `--project-ro
 | `pyfabric-run-notebook` | `cli/run_notebook.py` | Execute one notebook locally (resolves `%run` deps) |
 | `pyfabric-run-pipeline` | `cli/run_pipeline.py` | Execute a `pipeline-content.json` DAG locally |
 | `pyfabric-test` | `cli/run_tests_parallel.py` | Parallel pytest runner with isolated per-worker metastores |
+| `pyfabric-check-runtime` | `cli/check_runtime.py` | Check that Python and installed packages match a Fabric runtime extra (`runtime-2-0` in `pyproject.toml`) |
 
 Releasing (maintainers): bump `version` in `pyproject.toml` + add a dated `CHANGELOG.md` section, merge to `main`, then from a clean `main` checkout run `./scripts/release.sh <version>` (`--dry-run` to preview). It enforces preconditions (version matches `pyproject.toml`, clean tree, on `main`, tag unused) then tags + pushes `v<version>` and creates a GitHub release — publishing that release triggers `.github/workflows/publish.yml` to ship to PyPI via trusted publishing. Don't tag or push releases by hand.
 

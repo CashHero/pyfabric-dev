@@ -1,20 +1,12 @@
 # Local dev dependencies for the minimal-medallion example.
 #
-# Versions are pinned to Microsoft Fabric Runtime 2.0 (Spark 4.1 / Delta 4.2)
-# so local execution matches what runs in Fabric. pyfabric-dev itself only
-# floors these (pyspark>=4.1.1, delta-spark>=4.2.0); without the pins below, pip
-# would resolve to the latest Spark/Delta, which no Fabric runtime uses — so
-# always install via this file, not a bare `pip install pyfabric-dev`.
+# The runtime-2-0 extra pins Spark, Delta, pandas, numpy, pyarrow and the other
+# packages Microsoft Fabric Runtime 2.0 ships, at the versions it ships, so
+# local execution matches what runs in Fabric. A bare `pip install pyfabric-dev`
+# only floors Spark/Delta and would resolve to versions no Fabric runtime uses.
+# Run `pyfabric-check-runtime` to confirm a venv still matches.
 
-pyfabric-dev>=0.6.0
-
-# Spark + Delta — match Fabric Runtime 2.0.
-pyspark==4.1.1
-delta-spark==4.2.0
-
-# Data processing — major versions match Fabric Runtime 2.0 (pandas 2.3.3, numpy 2.4.1).
-pandas>=2.3.3,<3.0
-numpy>=2.4,<3.0
+pyfabric-dev[runtime-2-0]>=0.7.0
 
 # Testing
 pytest>=7.0.0

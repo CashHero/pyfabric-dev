@@ -64,11 +64,13 @@ jobs:
       - name: Install package + Fabric-matching deps
         run: |
           python -m pip install --upgrade pip
-          # Editable local package, then the example's Fabric Runtime 2.0 pins
-          # (pyspark 4.1.1 / delta-spark 4.2.0). The pins downgrade the package's
-          # looser floors so local execution matches Fabric.
-          pip install -e .
+          # Editable local package with its Fabric Runtime 2.0 pins, then the
+          # example's own requirements (which ask for the same extra).
+          pip install -e ".[runtime-2-0]"
           pip install -r examples/minimal-medallion/requirements.txt
+
+      - name: Check the environment matches Fabric Runtime 2.0
+        run: pyfabric-check-runtime --runtime 2.0
 
       - name: Generate notebooks for the example
         working-directory: examples/minimal-medallion
