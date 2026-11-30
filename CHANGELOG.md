@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-30
+
+### Added
+- `runtime-2-0` extra: exact pins for the packages Fabric Runtime 2.0 ships
+  (`pyspark`, `delta-spark`, `pandas`, `numpy`, `pyarrow`, `requests`,
+  `openpyxl`, `azure-core`, `azure-identity`, `azure-keyvault-secrets`), taken
+  from Microsoft's package inventory for the runtime's default image. Install
+  with `pip install "pyfabric-dev[runtime-2-0]"`.
+- `pyfabric-check-runtime` checks that Python and the installed packages match
+  a Fabric runtime's pins and exits 1 when they don't, so CI catches a venv that
+  has drifted from what Fabric runs.
+- `scripts/diff_runtime_inventory.py` (maintainers) compares an extra's pins
+  with a Microsoft runtime inventory, for refreshing the pins when a new
+  default image ships.
+
+### Changed
+- `packaging` is now a dependency.
+- The minimal-medallion example installs the `runtime-2-0` extra instead of
+  pinning Spark, Delta, pandas and numpy itself.
+
 ## [0.6.5] - 2026-11-29
 
 ### Fixed

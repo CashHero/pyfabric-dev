@@ -15,20 +15,39 @@ notebooks. It solves two specific problems:
 ## Install
 
 ```bash
-pip install pyfabric-dev
+pip install "pyfabric-dev[runtime-2-0]"
 ```
 
 Or pin in `requirements.txt`:
 
 ```
-pyfabric-dev==0.5.2
+pyfabric-dev[runtime-2-0]==0.7.0
 ```
 
 Requirements:
 
-- Python **3.13** or **3.14**
+- Python **3.13** or **3.14** (Fabric Runtime 2.0 runs 3.13)
 - Java 17+ (for PySpark; 21 matches Fabric Runtime 2.0)
 - PySpark and `delta-spark` are pulled in transitively
+
+### Matching a Fabric runtime
+
+Local tests only mean something if they run on the package versions Fabric
+runs. The `runtime-2-0` extra pins the packages Fabric Runtime 2.0 ships
+(`pyspark`, `delta-spark`, `pandas`, `numpy`, `pyarrow`, `requests`, `openpyxl`,
+`azure-core`, `azure-identity`, `azure-keyvault-secrets`) to the versions in
+Microsoft's [package inventory](https://github.com/microsoft/synapse-spark-runtime/tree/main/Fabric)
+for the runtime's default image. Leave these packages out of your own
+requirements, or pip reports a conflict.
+
+A venv can still drift: an old venv, or a later install that upgrades one of
+those packages. Run the check in CI and after setting up a venv:
+
+```bash
+pyfabric-check-runtime --runtime 2.0
+```
+
+It exits 1 and lists each package (and the Python version) that doesn't match.
 
 ## Five-minute walkthrough
 
@@ -57,6 +76,7 @@ The example is described in `examples/minimal-medallion/README.md`.
 | `pyfabric-run-notebook` | Execute one notebook locally (resolves `%run` deps) |
 | `pyfabric-run-pipeline` | Execute a `pipeline-content.json` DAG locally |
 | `pyfabric-test` | Run pytest in parallel with isolated Spark metastores per worker |
+| `pyfabric-check-runtime` | Check that Python and the installed packages match a Fabric runtime |
 
 All four accept `--project-root <dir>` to target a consumer project (defaults to CWD).
 

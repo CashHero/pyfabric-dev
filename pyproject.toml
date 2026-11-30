@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyfabric-dev"
-version = "0.6.5"
+version = "0.7.0"
 description = "Local development framework for Microsoft Fabric notebooks: source-of-truth Python, generated .Notebook artifacts, mocked Fabric APIs, parallel local testing."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -30,12 +30,31 @@ dependencies = [
   "azure-identity>=1.15.0",
   "azure-keyvault-secrets>=4.7.0",
   "python-dotenv>=1.0.0",
+  "packaging>=24.0",
 ]
 
 [project.optional-dependencies]
 dev = [
   "pytest>=7.0.0",
   "pytest-cov>=4.0.0",
+]
+# Exact versions Microsoft Fabric Runtime 2.0 ships, from the default image's
+# package inventory: microsoft/synapse-spark-runtime,
+# Fabric/Runtime 2.0 (Spark 4.1)/Official-Spark4.1-default-2026-10-19.1-rc.1.md
+# pyspark and delta-spark take the image's Apache Spark and Delta Lake versions.
+# Refresh with scripts/diff_runtime_inventory.py; check a venv with
+# `pyfabric-check-runtime`.
+runtime-2-0 = [
+  "pyspark==4.1.1",
+  "delta-spark==4.2.0",
+  "pandas==2.3.3",
+  "numpy==2.4.1",
+  "pyarrow==24.0.0",
+  "requests==2.34.2",
+  "openpyxl==3.1.5",
+  "azure-core==1.39.0",
+  "azure-identity==1.25.3",
+  "azure-keyvault-secrets==4.11.0",
 ]
 
 [project.urls]
@@ -49,6 +68,7 @@ pyfabric-generate = "pyfabric_dev.cli.generate_notebooks:main"
 pyfabric-test = "pyfabric_dev.cli.run_tests_parallel:main"
 pyfabric-run-notebook = "pyfabric_dev.cli.run_notebook:main"
 pyfabric-run-pipeline = "pyfabric_dev.cli.run_pipeline:main"
+pyfabric-check-runtime = "pyfabric_dev.cli.check_runtime:main"
 
 [tool.setuptools.packages.find]
 include = ["pyfabric_dev*"]
