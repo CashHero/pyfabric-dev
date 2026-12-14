@@ -26,7 +26,7 @@ pyfabric-dev[runtime-2-0]==0.7.0
 
 Requirements:
 
-- Python **3.13** or **3.14** (Fabric Runtime 2.0 runs 3.13)
+- Python **3.13** (what Fabric Runtime 2.0 runs)
 - Java 17+ (for PySpark; 21 matches Fabric Runtime 2.0)
 - PySpark and `delta-spark` are pulled in transitively
 
