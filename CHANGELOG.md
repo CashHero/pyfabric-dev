@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- The Key Vault fallback warning in the mock `notebookutils` no longer logs
+  the secret name.
+
 ## [0.7.0] - 2026-11-30
 
 ### Added

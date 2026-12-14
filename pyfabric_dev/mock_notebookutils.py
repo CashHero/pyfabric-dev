@@ -44,11 +44,8 @@ class MockCredentials:
                 return client.get_secret(secret_name).value
             except Exception as e:
                 _logger.warning(
-                    "Key Vault get_secret failed for %s: %s. Falling back to env vars.",
-                    secret_name,
-                    e,
+                    "Key Vault get_secret failed: %s. Falling back to env vars.", e
                 )
-                pass
 
         # Fallback to env vars (offline dev or overrides)
         env_var_name = secret_name.replace("-", "_").upper()
