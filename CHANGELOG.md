@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- Python 3.14 is no longer tested in CI or listed as supported. Python 3.13,
+  which Fabric Runtime 2.0 runs, is the only supported version.
+
 ## [0.7.1] - 2026-12-14
 
 ### Security
